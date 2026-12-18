@@ -5,6 +5,7 @@ A local editor for diagrams, relationships, and investigations. It runs in the b
 **No account. No server. Your data stays in the browser.**
 
 [![Open Erin Weinberg](https://img.shields.io/badge/Open-Erin%20Weinberg-171717?style=for-the-badge)](https://hellstation.github.io/erin-weinberg/)
+[![CI](https://img.shields.io/github/actions/workflow/status/hellstation/erin-weinberg/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/hellstation/erin-weinberg/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-3d3d3d?style=for-the-badge)](LICENSE)
 
 ## What it is for
