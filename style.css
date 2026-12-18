@@ -46,8 +46,8 @@
 .dark-theme .workspace { scrollbar-width: none; -ms-overflow-style: none; }
 .dark-theme .workspace::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .workspace.panning { cursor: grabbing; user-select: none; }
-  .world { position: relative; flex: none; }
-  .stage { position: absolute; left: 0; top: 0; width: 1200px; height: 800px; background-color: #fff; background-image: linear-gradient(rgba(0,0,0,.015) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.015) 1px, transparent 1px); background-size: 40px 40px; transform-origin: top left; }
+  .world { position: relative; flex: none; background-color: #fff; background-image: linear-gradient(rgba(0,0,0,.015) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.015) 1px, transparent 1px); background-size: 40px 40px; }
+  .stage { position: absolute; left: 0; top: 0; width: 1200px; height: 800px; background: transparent; transform-origin: top left; }
   .connections { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; contain: layout style; will-change: transform; transform: translateZ(0); backface-visibility: hidden; }
   /* The stage is the actual graph/node container in this build; keep its scale layer composited. */
   .stage { will-change: transform; backface-visibility: hidden; }
@@ -742,14 +742,15 @@
   .export-actions button { border:1px solid #dedede; background:#fff; border-radius:4px; padding:9px 12px; cursor:pointer; }
   .export-actions button.primary { color:#fff; background:#171717; border-color:#171717; }
   body.dark-theme { color-scheme:dark; --ink:#f1f1f1; --muted:#a2a2a2; --line:#343434; --soft:#202020; --hover:#292929; --accent:#f2f2f2; background:#111; color:#f1f1f1; }
-  .dark-theme #app, .dark-theme .brand, .dark-theme .topbar, .dark-theme .main, .dark-theme .workspace, .dark-theme .world, .dark-theme .stage { background-color:#111; color:#f1f1f1; }
+  .dark-theme #app, .dark-theme .brand, .dark-theme .topbar, .dark-theme .main, .dark-theme .workspace, .dark-theme .world { background-color:#111; color:#f1f1f1; }
+  .dark-theme .stage { background: transparent; color:#f1f1f1; }
   .dark-theme .brand, .dark-theme .topbar { border-color:#303030; }
   .dark-theme .brand-mark { border-color:#eee; }
   .dark-theme .brand-mark::before, .dark-theme .brand-mark::after { background:#eee; }
   .dark-theme .project-title { color:#f1f1f1; }
   .dark-theme .project-title:hover { border-color:#444; background:#181818; }
   .dark-theme .project-title:focus { border-color:#666; background:#151515; box-shadow:0 0 0 2px rgba(255,255,255,.06); }
-  .dark-theme .stage { background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:40px 40px; }
+  .dark-theme .world { background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px); background-size:40px 40px; }
   .dark-theme .edge.selected { stroke-width: 2.2px; }
   .dark-theme .edge-hit:hover + .edge:not(.selected) { stroke-width: 1.9px; }
   .dark-theme .edge-preview { stroke:#ddd; }
@@ -1544,7 +1545,7 @@ body.presentation-mode #workspace {
   overscroll-behavior: none;
 }
 body.presentation-mode #workspace::-webkit-scrollbar { display: none; }
-body.presentation-mode #stage { background-image: none !important; }
+body.presentation-mode #world { background-image: none !important; }
 body.presentation-mode .stage .anchor,
 body.presentation-mode .stage .resize-handle,
 body.presentation-mode .stage .selection-rect { display: none !important; }

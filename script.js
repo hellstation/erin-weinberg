@@ -2506,11 +2506,17 @@
     const transform = `translateZ(0) scale(${zoom})`;
     const worldWidth = `${(baseWidth + CANVAS_PAD * 2) * zoom}px`;
     const worldHeight = `${(baseHeight + CANVAS_PAD * 2) * zoom}px`;
+    // The grid is painted on #world, whose box is already in screen pixels.
+    // Stage content is 40 scene pixels per cell and then scaled, so the world
+    // cell is 40 * zoom. CANVAS_PAD is a multiple of 40, so the pattern stays
+    // aligned with the stage origin without a background-position offset.
+    const gridSize = `${40 * zoom}px ${40 * zoom}px`;
     if (stage.style.left !== left) stage.style.left = left;
     if (stage.style.top !== top) stage.style.top = top;
     if (stage.style.transform !== transform) stage.style.transform = transform;
     if (world.style.width !== worldWidth) world.style.width = worldWidth;
     if (world.style.height !== worldHeight) world.style.height = worldHeight;
+    if (world.style.backgroundSize !== gridSize) world.style.backgroundSize = gridSize;
     zoomIndicator.textContent = `${Math.round(zoom * 100)}%`;
   }
 
